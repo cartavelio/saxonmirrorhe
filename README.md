@@ -46,6 +46,14 @@ java -cp 'java/he/build/classes/java/editionTest:java/he/build/he-runtime/*:java
 CI runs both the full HE suite on JDK 21 and this packaged-runtime probe on
 JDK 17. Use `git diff --check` to check whitespace; no formatter is configured.
 
+For SAX attribute source locations, run
+`./gradlew --configure-on-demand :java:he:editionTest --tests internaltests.SaxAttributeLocationTest`.
+The [SAX event handler](java/src/main/java/net/sf/saxon/event/ReceivingContentHandler.java)
+snapshots attribute locations while preserving receiver entity-depth information.
+The [regression tests](java/src/test/java/internaltests/SaxAttributeLocationTest.java)
+cover locator advancement, retained linked trees, parser reuse, entity base URIs,
+repeated transformations, and static diagnostic code, severity, and location.
+
 GitHub Actions runs these checks on pull requests and pushes to `saxon12`. To use a CI build, open a successful workflow run and download the `saxonj-he-runtime` artifact. The HE test report is available as `he-test-report`. [Workflow runs](https://github.com/cartavelio/saxonmirrorhe/actions/workflows/saxonj-he.yml)
 
 ## Save and load a compiled stylesheet
