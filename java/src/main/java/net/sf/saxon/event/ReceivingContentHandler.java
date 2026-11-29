@@ -380,7 +380,8 @@ public class ReceivingContentHandler
             }
             else
             {
-                attributes = makeAttributeMap(atts, localLocator);
+                // Attributes can be retained after this event; do not retain the mutable SAX locator.
+                attributes = makeAttributeMap(atts, localLocator.saveLocation());
             }
 
             receiver.startElement(elementName, Untyped.getInstance(),
