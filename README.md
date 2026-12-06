@@ -54,6 +54,18 @@ The [regression tests](java/src/test/java/internaltests/SaxAttributeLocationTest
 cover locator advancement, retained linked trees, parser reuse, entity base URIs,
 repeated transformations, and static diagnostic code, severity, and location.
 
+For retained union match patterns, run
+`./gradlew --configure-on-demand :java:he:editionTest --tests internaltests.RetainedUnionOptimizationTest`.
+The [Venn pattern optimizer](java/src/main/java/net/sf/saxon/pattern/VennPattern.java)
+visits both children even when an explicit template priority keeps a union in one
+rule. This lets an inferred boolean predicate use direct matching rather than
+searching ancestors and siblings. Numeric predicates still select by position;
+the union's priority, operand order, and rule registration are preserved.
+The [synthetic regression](java/src/test/java/internaltests/RetainedUnionOptimizationTest.java)
+checks the optimized pattern and exact output for a generated 512-row table,
+plus dynamic boolean/numeric predicates, local bindings, named modes, and
+`xsl:next-match`. It uses no elapsed-time assertion.
+
 GitHub Actions runs these checks on pull requests and pushes to `saxon12`. To use a CI build, open a successful workflow run and download the `saxonj-he-runtime` artifact. The HE test report is available as `he-test-report`. [Workflow runs](https://github.com/cartavelio/saxonmirrorhe/actions/workflows/saxonj-he.yml)
 
 ## Save and load a compiled stylesheet

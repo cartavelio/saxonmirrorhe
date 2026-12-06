@@ -90,6 +90,19 @@ public abstract class VennPattern extends Pattern {
         return this;
     }
 
+    /**
+     * Optimize the component patterns, including unions retained as a single template rule
+     * when an explicit priority is supplied. Keep the Venn pattern and its operand order.
+     */
+    @Override
+    public Pattern optimize(ExpressionVisitor visitor, ContextItemStaticInfo contextInfo) throws XPathException {
+        p1 = p1.optimize(visitor, contextInfo);
+        adoptChildExpression(p1);
+        p2 = p2.optimize(visitor, contextInfo);
+        adoptChildExpression(p2);
+        return this;
+    }
+
     private void mustBeNodePattern(Pattern p) throws XPathException {
         if (p instanceof NodeTestPattern) {
             ItemType it = p.getItemType();
